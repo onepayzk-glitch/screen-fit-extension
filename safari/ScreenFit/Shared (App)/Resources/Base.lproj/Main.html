@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>ScreenFit 网页自动适配屏幕</title>
+    <link rel="stylesheet" href="../Style.css">
+    <script src="../Script.js" defer></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="hero">
+            <img class="app-icon" src="../Icon.png" width="84" height="84" alt="ScreenFit Icon">
+            <div class="hero-copy">
+                <h1>ScreenFit</h1>
+                <p class="subtitle">让任意网页自动适配当前屏幕与分屏窗口</p>
+                <div class="status-pill platform-mac state-unknown">正在检测 Safari 扩展状态…</div>
+                <div class="status-pill platform-mac state-on">● Safari 扩展已开启</div>
+                <div class="status-pill platform-mac state-off">○ Safari 扩展尚未开启</div>
+                <div class="status-pill platform-ios">请在 iOS「设置 → Safari 浏览器 → 扩展」中启用</div>
+            </div>
+        </header>
+
+        <section class="features">
+            <div class="feature">
+                <strong>智能防溢出重排</strong>
+                <span>自动消除横向滚动条，大图与宽表格自适应当前窗口。</span>
+            </div>
+            <div class="feature">
+                <strong>固定页面等比缩放</strong>
+                <span>老旧 ERP、教务与管理后台自动缩放至完整可见。</span>
+            </div>
+            <div class="feature">
+                <strong>分宽度自动切换</strong>
+                <span>手机/分屏、笔记本与超宽带鱼屏自动匹配对应策略。</span>
+            </div>
+            <div class="feature">
+                <strong>iCloud 跨端同步</strong>
+                <span>Mac、iPad 与 iPhone 上的站点规则与偏好自动同步。</span>
+            </div>
+        </section>
+
+        <section class="guide platform-mac">
+            <p class="guide-text state-unknown">前往 Safari 浏览器「设置 → 扩展」勾选 ScreenFit 并授予网站权限即可开始使用。</p>
+            <p class="guide-text state-on">ScreenFit 已在 Safari 中启用。浏览网页时点击地址栏旁的 ScreenFit 图标，即可随时切换预设或调整当前站点规则。</p>
+            <p class="guide-text state-off">点击下方按钮打开 Safari 扩展设置，勾选 <strong>ScreenFit</strong> 并将网站访问权限设为「允许」。</p>
+            <button type="button" class="primary-btn open-preferences">退出并打开 Safari 扩展设置…</button>
+        </section>
+
+        <section class="guide platform-ios">
+            <ol class="steps">
+                <li>打开系统 <strong>设置 → Safari 浏览器 → 扩展</strong></li>
+                <li>开启 <strong>ScreenFit</strong> 并允许访问网站</li>
+                <li>在 Safari 地址栏点击 <strong>大小/扩展图标</strong> 即可调整页面适配</li>
+            </ol>
+        </section>
+    </main>
+</body>
+</html>

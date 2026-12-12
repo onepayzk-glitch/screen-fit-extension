@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScreenFit 规则管理与高级设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-brand">
+        <img src="../../icons/icon-128.png" alt="ScreenFit" class="hero-icon" />
+        <div>
+          <h1>ScreenFit 高级设置与规则管理</h1>
+          <p>跨屏幕自动分段策略、站点独立规则与配置备份（支持 Chrome / Safari iCloud 同步）</p>
+        </div>
+      </div>
+      <span id="save-toast" class="toast hidden">已自动保存</span>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>按窗口/屏幕宽度自动分段规则</h2>
+          <p class="muted">当浏览器窗口切换为手机/分屏、常规笔记本或超宽显示器时，自动套用对应档位策略。</p>
+        </div>
+        <label class="switch">
+          <input id="bp-enabled" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="thresholds">
+        <label class="field">
+          <span>窄屏上限 (px)</span>
+          <input id="bp-narrow-max" type="number" min="320" max="1200" step="10" />
+        </label>
+        <label class="field">
+          <span>超宽屏下限 (px)</span>
+          <input id="bp-wide-min" type="number" min="1000" max="3200" step="20" />
+        </label>
+      </div>
+
+      <div class="tier-grid">
+        <div class="tier-box" data-tier="narrow">
+          <h3>窄屏 / 分屏</h3>
+          <label class="field">
+            <span>适配模式</span>
+            <select id="tier-narrow-mode">
+              <option value="auto">智能自动</option>
+              <option value="reflow">流式重排</option>
+              <option value="scale">等比缩放</option>
+              <option value="off">关闭</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>最小字号</span>
+            <select id="tier-narrow-font">
+              <option value="0">关闭</option>
+              <option value="13">13 px</option>
+              <option value="14">14 px</option>
+              <option value="16">16 px</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>正文最大宽度</span>
+            <select id="tier-narrow-width">
+              <option value="0">不限制</option>
+              <option value="960">960 px</option>
+              <option value="1160">1160 px</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="tier-box" data-tier="standard">
+          <h3>常规笔记本 / 桌面</h3>
+          <label class="field">
+            <span>适配模式</span>
+            <select id="tier-standard-mode">
+              <option value="auto">智能自动</option>
+              <option value="reflow">流式重排</option>
+              <option value="scale">等比缩放</option>
+              <option value="off">关闭</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>最小字号</span>
+            <select id="tier-standard-font">
+              <option value="0">关闭</option>
+              <option value="13">13 px</option>
+              <option value="14">14 px</option>
+              <option value="16">16 px</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>正文最大宽度</span>
+            <select id="tier-standard-width">
+              <option value="0">不限制</option>
+              <option value="960">960 px</option>
+              <option value="1160">1160 px</option>
+              <option value="1360">1360 px</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="tier-box" data-tier="wide">
+          <h3>超宽屏 / 带鱼屏</h3>
+          <label class="field">
+            <span>适配模式</span>
+            <select id="tier-wide-mode">
+              <option value="auto">智能自动</option>
+              <option value="reflow">流式重排</option>
+              <option value="scale">等比缩放</option>
+              <option value="off">关闭</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>最小字号</span>
+            <select id="tier-wide-font">
+              <option value="0">关闭</option>
+              <option value="14">14 px</option>
+              <option value="15">15 px</option>
+              <option value="16">16 px</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>正文最大宽度</span>
+            <select id="tier-wide-width">
+              <option value="0">不限制</option>
+              <option value="960">960 px</option>
+              <option value="1160">1160 px</option>
+              <option value="1360">1360 px</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>已保存的站点独立规则</h2>
+          <p class="muted">站点规则优先级高于全局默认与屏幕宽度分段规则。</p>
+        </div>
+        <span id="site-count" class="pill">0 个站点</span>
+      </div>
+      <div id="site-rules-list" class="rules-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>云同步、快捷键与配置备份</h2>
+          <p class="muted">快捷键 <code>Alt + Shift + A</code>（macOS 为 <code>Option + Shift + A</code>）可一键开关当前网站适配。</p>
+        </div>
+        <label class="switch">
+          <input id="sync-enabled" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="muted small-note">开启云同步后，Safari 将通过 iCloud 自动同步配置，Chrome 将通过账号同步。</p>
+      <div class="actions-row">
+        <button id="export-btn" type="button" class="btn">导出配置 JSON</button>
+        <label class="btn secondary file-btn">
+          导入配置 JSON
+          <input id="import-input" type="file" accept="application/json,.json" hidden />
+        </label>
+        <button id="reset-all-btn" type="button" class="btn danger">重置全部设置</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../shared/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

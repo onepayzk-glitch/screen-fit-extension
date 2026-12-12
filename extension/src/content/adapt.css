@@ -1,0 +1,72 @@
+/* ScreenFit adaptive layout styles (scoped by html.sf-* classes) */
+
+html.sf-reflow,
+html.sf-reflow body {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  overflow-x: clip !important;
+}
+
+html.sf-reflow [data-sf-clamp="block"] {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html.sf-reflow [data-sf-flex-wrap="1"] {
+  flex-wrap: wrap !important;
+}
+
+html.sf-reflow [data-sf-scroll="x"] {
+  display: block !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+}
+
+html.sf-reflow [data-sf-code="wrap"] {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  box-sizing: border-box !important;
+}
+
+html.sf-reflow [data-sf-wordwrap="1"] {
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+html.sf-media-fit [data-sf-media="1"] {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html.sf-media-fit img[data-sf-media-autoheight="1"],
+html.sf-media-fit video[data-sf-media-autoheight="1"] {
+  height: auto !important;
+}
+
+html.sf-readable-width [data-sf-readable-target="1"] {
+  max-width: var(--sf-max-width, 1100px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+html.sf-min-font [data-sf-minfont="1"] {
+  font-size: var(--sf-min-font, 14px) !important;
+  line-height: 1.55 !important;
+}
+
+html.sf-scale-transform {
+  overflow-x: hidden !important;
+  overflow-x: clip !important;
+}
+
+html.sf-scale-transform body {
+  transform: scale(var(--sf-scale, 1)) !important;
+  transform-origin: top left !important;
+  width: var(--sf-inv-width, 100%) !important;
+}

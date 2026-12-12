@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "ScreenFit — 网页自动适配屏幕",
+  "short_name": "ScreenFit",
+  "version": "1.0.0",
+  "description": "自动检测并适配不同屏幕与窗口尺寸，消除横向溢出、重排宽元素与表格，支持固定宽度页面智能等比缩放。",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png",
+    "256": "icons/icon-256.png",
+    "512": "icons/icon-512.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "ScreenFit 屏幕自适应",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-site-adapt": {
+      "suggested_key": {
+        "default": "Alt+Shift+A",
+        "mac": "Alt+Shift+A"
+      },
+      "description": "一键开启或暂停当前网站的屏幕自适应"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/shared/storage.js",
+        "src/shared/layout-math.js",
+        "src/content/adapt-engine.js"
+      ],
+      "css": [
+        "src/content/adapt.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

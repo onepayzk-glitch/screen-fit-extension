@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScreenFit 屏幕自适应</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="../../icons/icon-48.png" alt="ScreenFit" />
+        <div>
+          <h1 class="brand-title">ScreenFit</h1>
+          <p class="brand-sub">网页自动适配屏幕</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="open-options-btn" type="button" class="icon-btn" title="规则管理与高级设置">⚙️</button>
+        <label class="switch" title="为当前站点启用或暂停">
+          <input id="site-enabled-toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <section class="site-bar">
+      <span id="current-host" class="host-name">正在读取页面...</span>
+      <div class="badge-group">
+        <span id="tier-badge" class="badge tier hidden">常规档</span>
+        <span id="rule-badge" class="badge">全局默认</span>
+      </div>
+    </section>
+
+    <section class="status-card" aria-live="polite">
+      <div class="stat">
+        <span class="stat-label">视口宽度</span>
+        <strong id="stat-viewport" class="stat-value">--</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">页面宽度</span>
+        <strong id="stat-content" class="stat-value">--</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">生效策略</span>
+        <strong id="stat-strategy" class="stat-value accent">--</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">场景快捷预设</span>
+      </div>
+      <div id="preset-group" class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="balanced">均衡自动</button>
+        <button type="button" class="preset-btn" data-preset="legacy">老旧后台缩放</button>
+        <button type="button" class="preset-btn" data-preset="ultrawide">超宽屏阅读</button>
+        <button type="button" class="preset-btn" data-preset="split">分屏防溢出</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">适配模式（当前站点）</span>
+      </div>
+      <div id="mode-group" class="segmented" role="group" aria-label="适配模式">
+        <button type="button" class="seg-btn" data-mode="auto">智能自动</button>
+        <button type="button" class="seg-btn" data-mode="reflow">流式重排</button>
+        <button type="button" class="seg-btn" data-mode="scale">等比缩放</button>
+        <button type="button" class="seg-btn" data-mode="off">关闭</button>
+      </div>
+
+      <div id="scale-control" class="sub-control hidden">
+        <div class="control-row">
+          <span>缩放比例</span>
+          <span id="scale-readout" class="mono">自动</span>
+        </div>
+        <div class="range-wrap">
+          <input id="custom-scale-range" type="range" min="35" max="140" step="5" value="100" />
+          <button id="scale-auto-btn" type="button" class="mini-btn">自动</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="option-row">
+        <div>
+          <div class="option-title">按屏幕宽度自动切换规则</div>
+          <div class="option-desc">窄屏分屏 / 常规 / 超宽屏自动匹配不同策略</div>
+        </div>
+        <label class="switch small">
+          <input id="breakpoints-toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="option-row">
+        <div>
+          <div class="option-title">媒体与宽表格自适应</div>
+          <div class="option-desc">限制大图/视频宽度，宽表格支持横向滚动</div>
+        </div>
+        <label class="switch small">
+          <input id="media-fit-toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="option-row">
+        <div>
+          <div class="option-title">最小可读字号</div>
+          <div class="option-desc">防止窄屏或高分屏正文文字过小</div>
+        </div>
+        <select id="min-font-select" class="select">
+          <option value="0">关闭</option>
+          <option value="13">13 px</option>
+          <option value="14">14 px</option>
+          <option value="16">16 px</option>
+        </select>
+      </div>
+
+      <div class="option-row">
+        <div>
+          <div class="option-title">超宽屏正文限制</div>
+          <div class="option-desc">大显示器上自动居中限制阅读宽度</div>
+        </div>
+        <select id="max-width-select" class="select">
+          <option value="0">不限制</option>
+          <option value="960">960 px</option>
+          <option value="1160">1160 px</option>
+          <option value="1360">1360 px</option>
+        </select>
+      </div>
+
+      <div class="option-row">
+        <div>
+          <div class="option-title">全局默认开启</div>
+          <div class="option-desc">对所有未单独设置规则的网站生效</div>
+        </div>
+        <label class="switch small">
+          <input id="global-enabled-toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="reset-site-btn" type="button" class="ghost-btn">恢复全局默认</button>
+      <button id="reapply-btn" type="button" class="primary-btn">重新检测适配</button>
+    </footer>
+  </div>
+
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

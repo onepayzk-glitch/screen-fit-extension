@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScreenFit — 网页自动适配屏幕 | Support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --primary: #38bdf8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    h1, h2 { margin-top: 0; }
+    p, li { color: var(--muted); }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+    .pill {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <h1>ScreenFit — 网页自动适配屏幕</h1>
+      <p>ScreenFit 是一款支持 Chrome 与 Safari（macOS / iOS）的浏览器扩展，能够自动检测窗口与屏幕尺寸，消除网页横向溢出、自适应图片与宽表格，并对固定宽度桌面页面进行智能等比缩放。</p>
+      <p>ScreenFit is a Chrome &amp; Safari (macOS / iOS) browser extension that automatically adapts any webpage to your screen and split-window size—eliminating horizontal overflow, fitting wide tables and media, and smartly scaling fixed-width desktop pages.</p>
+      <div class="links">
+        <a class="pill" href="./privacy.html">隐私政策 / Privacy Policy</a>
+        <a class="pill" href="https://github.com/onepayzk-glitch/screen-fit-extension">GitHub 仓库</a>
+        <a class="pill" href="https://github.com/onepayzk-glitch/screen-fit-extension/issues">问题反馈 / Support</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>核心功能 / Key Features</h2>
+      <ul>
+        <li><strong>智能自动适配 / Smart Auto-Fit</strong>：实时监测窗口缩放与动态内容，优先非破坏性流式重排，必要时自动等比缩放。</li>
+        <li><strong>分屏幕宽度策略 / Breakpoint Rules</strong>：可按窄屏分屏、常规桌面、超宽带鱼屏自动切换适配参数。</li>
+        <li><strong>阅读舒适增强 / Reading Comfort</strong>：支持最小可读字号保护与超宽屏正文居中限制。</li>
+        <li><strong>跨设备同步 / Cloud Sync</strong>：通过浏览器原生 <code>storage.sync</code>（Safari iCloud / Chrome 账号）同步规则。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>技术支持 / Support</h2>
+      <p>如在使用过程中遇到特定网站适配问题或功能建议，欢迎前往 <a href="https://github.com/onepayzk-glitch/screen-fit-extension/issues">GitHub Issues</a> 提交反馈。</p>
+    </section>
+  </main>
+</body>
+</html>

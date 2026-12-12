@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScreenFit 隐私政策 / Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --primary: #38bdf8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    h1 { margin-top: 0; font-size: 24px; }
+    h2 { margin-top: 26px; font-size: 18px; border-top: 1px solid var(--border); padding-top: 18px; }
+    p, li { color: var(--muted); }
+    a { color: var(--primary); }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ScreenFit 隐私政策 / Privacy Policy</h1>
+    <p class="meta">生效日期 / Effective Date: 2026-12-12 · <a href="./index.html">返回支持首页 / Back to Home</a></p>
+
+    <h2>中文版隐私政策</h2>
+    <p><strong>ScreenFit</strong> 尊重并保护您的个人隐私。本扩展的所有页面布局分析与自适应处理均完全在您的设备本地浏览器中运行。</p>
+    <ul>
+      <li><strong>不收集个人数据</strong>：ScreenFit 不会收集、记录、出售或向任何第三方服务器上传您的浏览历史、网页内容、IP 地址或个人身份信息。</li>
+      <li><strong>无外部网络请求</strong>：本扩展不包含任何统计分析（Analytics）、广告 SDK 或远程追踪脚本，也不会将网页数据发送至开发者服务器。</li>
+      <li><strong>配置存储与同步</strong>：您的全局开关、宽度分段规则与站点域名偏好仅保存在浏览器本地存储（<code>storage.local</code>）中；若您开启了跨设备同步，数据仅通过浏览器官方同步通道（Safari iCloud 或 Chrome 账号同步，<code>storage.sync</code>）进行同步，开发者无法访问。</li>
+      <li><strong>权限使用说明</strong>：
+        <ul>
+          <li><code>storage</code>：用于保存您的全局配置与站点独立规则。</li>
+          <li><code>activeTab</code> 与网页访问权限（<code>http://*/*</code>, <code>https://*/*</code>）：仅用于在您浏览网页时于本地检测视口与页面溢出宽度，并注入自适应排版或缩放样式。</li>
+        </ul>
+      </li>
+      <li><strong>联系我们</strong>：如有隐私相关问题，请通过 <a href="https://github.com/onepayzk-glitch/screen-fit-extension/issues">GitHub Issues</a> 联系我们。</li>
+    </ul>
+
+    <h2>English Privacy Policy</h2>
+    <p><strong>ScreenFit</strong> respects your privacy. All screen detection and webpage layout adaptation run 100% locally inside your browser.</p>
+    <ul>
+      <li><strong>No Data Collection</strong>: ScreenFit does not collect, store, sell, or transmit your browsing history, webpage contents, IP address, or any personally identifiable information to any external server.</li>
+      <li><strong>No Tracking or Analytics</strong>: The extension contains no third-party analytics, advertising SDKs, or remote tracking code, and makes no network requests to developer-controlled servers.</li>
+      <li><strong>Settings Storage &amp; Sync</strong>: Your preferences, breakpoint rules, and per-site domain settings are stored locally via the browser’s <code>storage.local</code> API. When cross-device sync is enabled, settings are synced solely through your browser’s built-in sync service (<code>storage.sync</code> via Apple iCloud for Safari or Google Account for Chrome), to which the developer has no access.</li>
+      <li><strong>Permission Usage</strong>:
+        <ul>
+          <li><code>storage</code>: Saves your extension settings and per-site adaptation rules.</li>
+          <li><code>activeTab</code> &amp; Website Access (<code>http://*/*</code>, <code>https://*/*</code>): Used exclusively on-device to measure viewport/content dimensions and apply responsive reflow or scaling styles.</li>
+        </ul>
+      </li>
+      <li><strong>Contact</strong>: For privacy inquiries, please open an issue at <a href="https://github.com/onepayzk-glitch/screen-fit-extension/issues">GitHub Issues</a>.</li>
+    </ul>
+  </main>
+</body>
+</html>
